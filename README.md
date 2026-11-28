@@ -1,4 +1,4 @@
-# swift-git-provides-network
+# swift-git-provider-kit
 
 A Swift package that talks to the GitLab (API v4) and GitHub APIs through one set of provider-agnostic protocols.
 
@@ -15,14 +15,14 @@ A Swift package that talks to the GitLab (API v4) and GitHub APIs through one se
 ```swift
 dependencies: [
     .package(
-        url: "https://github.com/amine2233/swift-git-provides-network.git",
+        url: "https://github.com/amine2233/swift-git-provider-kit.git",
         from: "1.0.1"
     )
 ],
 targets: [
     .target(name: "App", dependencies: [
-        .product(name: "GitProviderNetworkGitlab", package: "swift-git-provides-network"),
-        .product(name: "GitProviderModel", package: "swift-git-provides-network"),
+        .product(name: "GitProviderNetworkGitlab", package: "swift-git-provider-kit"),
+        .product(name: "GitProviderModel", package: "swift-git-provider-kit"),
     ])
 ]
 ```
@@ -52,4 +52,4 @@ mise run lint        # code + documentation lint
 mise run format      # format
 ```
 
-Documentation: https://amine2233.github.io/swift-git-provides-network/documentation/gitprovidernetworkgitlab/
+Documentation: https://amine2233.github.io/swift-git-provider-kit/documentation/gitprovidernetworkgitlab/

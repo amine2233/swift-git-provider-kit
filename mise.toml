@@ -67,7 +67,7 @@ if [[ -z "$device_id" ]]; then
     exit 1
 fi
 Scripts/ci-annotate.sh xcodebuild test \
-    -scheme swift-git-provides-network-Package \
+    -scheme swift-git-provider-kit-Package \
     -destination "id=$device_id" \
     -derivedDataPath .build/xcode \
     -quiet
@@ -79,9 +79,9 @@ run = '''
 #!/usr/bin/env bash
 set -euo pipefail
 for platform in "iOS Simulator" "tvOS Simulator" "watchOS Simulator" "visionOS Simulator" "macOS"; do
-    echo "▸ Building swift-git-provides-network for $platform"
+    echo "▸ Building swift-git-provider-kit for $platform"
     Scripts/ci-annotate.sh xcodebuild build \
-        -scheme swift-git-provides-network-Package \
+        -scheme swift-git-provider-kit-Package \
         -destination "generic/platform=$platform" \
         -derivedDataPath .build/xcode \
         -quiet
