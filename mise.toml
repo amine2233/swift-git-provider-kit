@@ -14,6 +14,7 @@ mkdir -p "$bundle"
 for file in com.raywenderlich.swiftlint.yml swiftlint-missingdoc.yml lint-missing-docs.sh; do
     curl -fsSL "https://raw.githubusercontent.com/executor-cli/assay-cli/$MISE_TOOL_VERSION/Sources/LinterKit/Resources/$file" -o "$bundle/$file"
 done
+chmod +x "$bundle/lint-missing-docs.sh"
 '''
 
 [env]
