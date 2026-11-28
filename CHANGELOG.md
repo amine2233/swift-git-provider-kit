@@ -1,3 +1,12 @@
+# [1.0.1](https://github.com/amine2233/swift-git-provides-network/compare/1.0.0...1.0.1) (2026-11-28)
+
+
+## Bug Fixes
+
+
+* document GitProviderNetworkError factory methods (#6) ([4605e1f](https://github.com/amine2233/swift-git-provides-network/commit/4605e1fa7d03b2106214de0706a9ccdb5bdadc10))
+
+
 # 1.0.0 (2026-11-28)
 
 
