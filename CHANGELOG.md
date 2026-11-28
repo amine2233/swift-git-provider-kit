@@ -1,3 +1,12 @@
+# [1.0.2](https://github.com/amine2233/swift-git-provider-kit/compare/1.0.1...1.0.2) (2026-11-28)
+
+
+## Bug Fixes
+
+
+* rename package to swift-git-provider-kit ([9b467ba](https://github.com/amine2233/swift-git-provider-kit/commit/9b467baa796991d287f9730efe17ce0da4620944))
+
+
 # [1.0.1](https://github.com/amine2233/swift-git-provider-kit/compare/1.0.0...1.0.1) (2026-11-28)
 
 
