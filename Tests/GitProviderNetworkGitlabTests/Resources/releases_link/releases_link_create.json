@@ -1,0 +1,7 @@
+{
+   "id":1,
+   "name":"hellodarwin-amd64",
+   "url":"https://gitlab.example.com/mynamespace/hello/-/jobs/688/artifacts/raw/bin/hello-darwin-amd64",
+   "direct_asset_url":"https://gitlab.example.com/mynamespace/hello/-/releases/v1.7.0/downloads/bin/hellodarwin-amd64",
+   "link_type":"other"
+}

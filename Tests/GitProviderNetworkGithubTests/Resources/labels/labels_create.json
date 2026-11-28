@@ -1,0 +1,9 @@
+{
+  "id": 10671118396,
+  "node_id": "LA_kwDOR4jWXM8AAAACfAxYPA",
+  "url": "https://api.github.com/repos/amine2233/swift-github-open-api/labels/bug_test",
+  "name": "bug_test",
+  "color": "f29513",
+  "default": false,
+  "description": "Something isn't working"
+}

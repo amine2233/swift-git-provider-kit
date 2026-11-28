@@ -1,0 +1,9 @@
+{
+  "valid": false,
+  "errors": [
+    "jobs config should contain at least one visible job"
+  ],
+  "warnings": [],
+  "merged_yaml": "---\n\".job\":\n  script:\n  - echo \"A hidden job\"\n",
+  "includes": []
+}

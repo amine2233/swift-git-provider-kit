@@ -1,0 +1,14 @@
+{
+  "id" : 8,
+  "name" : "docs",
+  "color" : "#8E44AD",
+  "text_color" : "#FFFFFF",
+  "description": "Documentation",
+  "description_html": "Documentation",
+  "open_issues_count": 1,
+  "closed_issues_count": 0,
+  "open_merge_requests_count": 2,
+  "subscribed": false,
+  "priority": null,
+  "is_project_label": true
+}

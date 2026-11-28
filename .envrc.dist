@@ -1,0 +1,2 @@
+export SSH_PRIVATE_KEY=""
+export GITLAB_API_TOKEN=""

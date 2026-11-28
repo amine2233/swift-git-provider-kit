@@ -1,0 +1,21 @@
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/configuration/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.netrc
+.envrc
+public/
+Combined.doccarchive
+.env.*
+
+# Added by swift-package-template
+Example/*.xcodeproj
+Example/*.xcworkspace
+Example/Derived/
+.env.local
+/public
+*.doccarchive
+app*.log

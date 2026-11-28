@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "head_commit_sha": "79c1c064e8ce00f3700037d56f47b4f4405ae629",
+    "base_commit_sha": "4f253050945a751d85eecffb2b2ccf1bceecaa63",
+    "start_commit_sha": "4f253050945a751d85eecffb2b2ccf1bceecaa63",
+    "created_at": "2025-05-24T07:07:47.574Z",
+    "merge_request_id": 1,
+    "state": "collected",
+    "real_size": "1",
+    "patch_id_sha": "899a548c2b5f6abb60aa8cc82c1dd85b94936542"
+  }
+]

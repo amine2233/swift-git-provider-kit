@@ -1,0 +1,15 @@
+# Agent OS Standards Index
+
+swift:
+  error-handling:
+    description: Single error type plus extensible error-code struct used across all modules
+
+testing:
+  disabling-tests:
+    description: How to disable a test without deleting it
+  framework-choice:
+    description: When to use Swift Testing vs XCTest for new and existing tests
+  mockingbird-playback:
+    description: Recording and replaying HTTP responses with MockingBird at the URLProtocol level
+  test-structure:
+    description: given/when/then layout, test naming, and the sut() helper convention

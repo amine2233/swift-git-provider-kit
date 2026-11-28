@@ -1,0 +1,9 @@
+swift:
+  factory-method-naming:
+    description: Naming and signature conventions for repository factory methods
+  provider-implementation-rules:
+    description: How provider-specific repository implementations handle requests and responses
+  repository-factory-pattern:
+    description: Factory-protocol-implementation pattern for repository types
+  repository-protocol-shape:
+    description: Required shape for all repository protocol definitions

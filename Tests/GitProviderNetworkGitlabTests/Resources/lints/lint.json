@@ -1,0 +1,56 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "merged_yaml": "---\ninclude-job:\n  script:\n  - echo \"An included job\"\njob:\n  rules:\n  - if: \"$CI_COMMIT_BRANCH\"\n  script:\n  - echo \"A test job\"\n",
+  "includes": [
+    {
+      "type": "local",
+      "location": "include.yml",
+      "blob": "https://gitlab.example.com/test-group/test-project/-/blob/ef5014c045873c5c4ffeb7a2f5be021a1d3ed703/include.yml",
+      "raw": "https://gitlab.example.com/test-group/test-project/-/raw/ef5014c045873c5c4ffeb7a2f5be021a1d3ed703/include.yml",
+      "extra": {},
+      "context_project": "test-group/test-project",
+      "context_sha": "ef5014c045873c5c4ffeb7a2f5be021a1d3ed703"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "include-job",
+      "stage": "test",
+      "before_script": [],
+      "script": [
+        "echo \"An included job\""
+      ],
+      "after_script": [],
+      "tag_list": [],
+      "only": {
+        "refs": [
+          "branches",
+          "tags"
+        ]
+      },
+      "except": null,
+      "environment": null,
+      "when": "on_success",
+      "allow_failure": false,
+      "needs": null
+    },
+    {
+      "name": "job",
+      "stage": "test",
+      "before_script": [],
+      "script": [
+        "echo \"A test job\""
+      ],
+      "after_script": [],
+      "tag_list": [],
+      "only": null,
+      "except": null,
+      "environment": null,
+      "when": "on_success",
+      "allow_failure": false,
+      "needs": null
+    }
+  ]
+}

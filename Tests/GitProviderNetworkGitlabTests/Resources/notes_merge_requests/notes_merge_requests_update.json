@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "type": null,
+  "body": "any",
+  "author": {
+    "id": 172215,
+    "username": "amine2233",
+    "public_email": "",
+    "name": "Amine Bensalah",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://secure.gravatar.com/avatar/ebb2b600a08113f1b450ece3a9e77d92ae1349a18a18849dd538fee903c8ad2e?s=80&d=identicon",
+    "web_url": "https://gitlab.com/amine2233"
+  },
+  "created_at": "2025-05-25T06:30:38.583Z",
+  "updated_at": "2025-05-25T07:06:37.808Z",
+  "system": false,
+  "noteable_id": 385887899,
+  "noteable_type": "MergeRequest",
+  "project_id": 66511609,
+  "resolvable": false,
+  "confidential": false,
+  "internal": false,
+  "imported": false,
+  "imported_from": "none",
+  "noteable_iid": 16,
+  "commands_changes": {}
+}

@@ -1,0 +1,420 @@
+[
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "pipelines.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "pipeline.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/latest",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "latest.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1/test_report",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "test_report.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1/test_report_summary",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "report_summary.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipeline",
+      "method": "POST"
+    },
+    "response": {
+      "code": 200,
+      "file": "create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1/retry",
+      "method": "POST"
+    },
+    "response": {
+      "code": 200,
+      "file": "retry.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1/cancel",
+      "method": "POST"
+    },
+    "response": {
+      "code": 200,
+      "file": "cancel.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1/metadata",
+      "method": "POST"
+    },
+    "response": {
+      "code": 200,
+      "file": "update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1/metadata",
+      "method": "PUT"
+    },
+    "response": {
+      "code": 200,
+      "file": "update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/pipelines/1",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "delete.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/ci/lint",
+      "method": "POST"
+    },
+    "response": {
+      "code": 200,
+      "file": "lint.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/groups",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "groups.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/groups/1/projects",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "groups_projects.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "projects.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/users/any/projects",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "projects_any_user.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/releases",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "release_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/releases/any",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_delete.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/releases/any",
+      "method": "PUT"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/releases",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/releases/any",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/repository/tags",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "tags_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/repository/tags",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "tags_delete.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/repository/tags",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "tags_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/repository/tags/any",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "tags_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/labels",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "labels_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/labels/1",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_delete.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/labels/1",
+      "method": "PUT"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/labels",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/labels/1",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/notes",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "notes_merge_requests_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/notes/1",
+      "method": "PUT"
+    },
+    "response": {
+      "code": 200,
+      "file": "notes_merge_requests_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/notes/1",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "notes_merge_requests_remove.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/notes",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "notes_merge_requests_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/notes/1",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "notes_merge_requests_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/versions",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "merge_requests_versions.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/versions/1",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "merge_requests_version.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/releases/1.0.0/assets/links",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "releases_link_create.json",
+      "mime_type": "application/json"
+    }
+  }
+]

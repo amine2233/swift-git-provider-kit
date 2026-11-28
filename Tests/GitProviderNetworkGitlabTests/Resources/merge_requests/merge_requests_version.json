@@ -1,0 +1,45 @@
+{
+  "id": 1,
+  "head_commit_sha": "79c1c064e8ce00f3700037d56f47b4f4405ae629",
+  "base_commit_sha": "4f253050945a751d85eecffb2b2ccf1bceecaa63",
+  "start_commit_sha": "4f253050945a751d85eecffb2b2ccf1bceecaa63",
+  "created_at": "2025-05-24T07:07:47.574Z",
+  "merge_request_id": 1,
+  "state": "collected",
+  "real_size": "1",
+  "patch_id_sha": "899a548c2b5f6abb60aa8cc82c1dd85b94936542",
+  "commits": [
+    {
+      "id": "79c1c064e8ce00f3700037d56f47b4f4405ae629",
+      "short_id": "79c1c064",
+      "created_at": "2025-05-24T09:07:27.000+02:00",
+      "parent_ids": [
+        "4f253050945a751d85eecffb2b2ccf1bceecaa63"
+      ],
+      "title": "fix: code-covergae badge to be able to see it inside the repo",
+      "message": "fix: code-covergae badge to be able to see it inside the repo\n",
+      "author_name": "Amine BENSALAH",
+      "author_email": "amine.bensalah@intech-consulting.fr",
+      "authored_date": "2025-05-24T09:07:27.000+02:00",
+      "committer_name": "Amine BENSALAH",
+      "committer_email": "amine.bensalah@intech-consulting.fr",
+      "committed_date": "2025-05-24T09:07:27.000+02:00",
+      "trailers": {},
+      "extended_trailers": {},
+      "web_url": "https://gitlab.com/intech-consulting-app/swift-packages/gitlab-network/-/commit/79c1c064e8ce00f3700037d56f47b4f4405ae629"
+    }
+  ],
+  "diffs": [
+    {
+      "diff": "@@ -1,6 +1,6 @@\n include:\n   # main template\n-  - component: $CI_SERVER_FQDN/intech-consulting-app/dev-tools/swift-spm/gitlab-ci-spm@1.5.1\n+  - component: $CI_SERVER_FQDN/intech-consulting-app/dev-tools/swift-spm/gitlab-ci-spm@1.5.2\n     inputs:\n       executor-image: \"registry.gitlab.com/intech-consulting-app/shared/executor:0.7.0\"\n       enable-check-merge-request-title: true\n",
+      "new_path": ".gitlab-ci.yml",
+      "old_path": ".gitlab-ci.yml",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "generated_file": false
+    }
+  ]
+}

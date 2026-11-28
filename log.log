@@ -1,0 +1,8 @@
+Test Suite 'All tests' started at 2025-01-25 08:50:02.729.
+Test Suite 'All tests' passed at 2025-01-25 08:50:02.730.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 102 (arm64e-apple-macos13.0)
+◇ Test example() started.
+✔ Test example() passed after 0.001 seconds.
+✔ Test run with 1 test passed after 0.001 seconds.

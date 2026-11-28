@@ -1,0 +1,178 @@
+[
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/issues/13/comments",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "note_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/issues/13/comments",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "note_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/issues/comments/4764823539",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "note_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/issues/comments/4764823539",
+      "method": "PATCH"
+    },
+    "response": {
+      "code": 200,
+      "file": "note_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/issues/comments/4764823539",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 204,
+      "file": "note_remove.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/labels",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "labels_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/labels/bug_test",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 204,
+      "file": "labels_delete.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/labels/bug_test",
+      "method": "PATCH"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/labels",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/labels/bug_test",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "labels_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/releases",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "release_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/releases/308507197",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 204,
+      "file": "release_delete.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/releases/308507197",
+      "method": "PATCH"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/releases",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/releases/308507197",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_get.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/swift-github-open-api/releases/tags/0.0.1",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "release_get.json",
+      "mime_type": "application/json"
+    }
+  }
+]

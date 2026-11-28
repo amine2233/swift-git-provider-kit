@@ -1,0 +1,14 @@
+{
+  "id" : 10,
+  "name" : "feature",
+  "color" : "#5843AD",
+  "text_color" : "#FFFFFF",
+  "description":null,
+  "description_html":null,
+  "open_issues_count": 0,
+  "closed_issues_count": 0,
+  "open_merge_requests_count": 0,
+  "subscribed": false,
+  "priority": null,
+    "is_project_label": true
+}
