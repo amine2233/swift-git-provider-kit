@@ -62,51 +62,51 @@ private struct DiffCommentsRepositoryGithub: DiffCommentsRepository {
         requestBody: DiffCommentRequest
     ) async throws -> DiffComment {
         let head = try await headSHA(pullNumber: mergeRequestIID)
-        let comment = ReviewCommentRequest(
-            body: requestBody.body,
+        return try await createComment(pullNumber: mergeRequestIID, head: head, requestBody: requestBody)
+    }
+
+    /// Posts every comment in one review, so the pull request timeline gets one entry.
+    func createBatch(
+        mergeRequestIID: Int,
+        requestBodies: [DiffCommentRequest]
+    ) async throws -> [DiffComment] {
+        guard !requestBodies.isEmpty else { return [] }
+
+        let head = try await headSHA(pullNumber: mergeRequestIID)
+        let review = ReviewRequest(
             commitID: head,
-            path: requestBody.path,
-            line: requestBody.line,
-            side: "RIGHT"
+            event: "COMMENT",
+            comments: requestBodies.map {
+                ReviewRequest.Comment(path: $0.path, line: $0.line, side: "RIGHT", body: $0.body)
+            }
         )
         let response = try await networkProvider.request(
             baseURL: baseURL,
             request: RequestFactory.create(
-                path: "repos/\(owner)/\(repo)/pulls/\(mergeRequestIID)/comments",
+                path: "repos/\(owner)/\(repo)/pulls/\(mergeRequestIID)/reviews",
                 method: .post,
-                body: RequestBodyFactory.encodableBody(model: comment)
+                body: RequestBodyFactory.encodableBody(model: review)
             )
         )
-        return try response
+        // shortcut: GitHub rejects the whole review when one line is outside the diff and does not say
+        // which one, so every comment is retried alone; filter the rejected ones if GitHub starts naming
+        // them.
+        if response.statusCode == 422 {
+            return try await createEach(pullNumber: mergeRequestIID, head: head, requestBodies: requestBodies)
+        }
+        let created = try response
+            .requireSuccess()
             .validate()
-            .decode(ReviewComment.self, using: jsonDecoder)
-            .diffComment
+            .decode(Review.self, using: jsonDecoder)
+        return try await comments(
+            path: "repos/\(owner)/\(repo)/pulls/\(mergeRequestIID)/reviews/\(created.id)/comments"
+        )
     }
 
     func list(
         mergeRequestIID: Int
     ) async throws -> [DiffComment] {
-        var comments: [DiffComment] = []
-        var page = 1
-        while true {
-            let response = try await networkProvider.request(
-                baseURL: baseURL,
-                request: RequestFactory.create(
-                    path: "repos/\(owner)/\(repo)/pulls/\(mergeRequestIID)/comments",
-                    method: .get,
-                    parameters: RequestParametersFactory.queryEncodableParameters(
-                        PageParameters(perPage: Self.pageSize, page: page)
-                    )
-                )
-            )
-            let reviewComments = try response
-                .validate()
-                .decode([ReviewComment].self, using: jsonDecoder)
-            comments += reviewComments.map(\.diffComment)
-            guard reviewComments.count == Self.pageSize else { return comments }
-
-            page += 1
-        }
+        try await comments(path: "repos/\(owner)/\(repo)/pulls/\(mergeRequestIID)/comments")
     }
 
     func update(
@@ -142,6 +142,84 @@ private struct DiffCommentsRepositoryGithub: DiffCommentsRepository {
         try response.validate()
     }
 
+    private func createComment(
+        pullNumber: Int,
+        head: String,
+        requestBody: DiffCommentRequest
+    ) async throws -> DiffComment {
+        let comment = ReviewCommentRequest(
+            body: requestBody.body,
+            commitID: head,
+            path: requestBody.path,
+            line: requestBody.line,
+            side: "RIGHT"
+        )
+        let response = try await networkProvider.request(
+            baseURL: baseURL,
+            request: RequestFactory.create(
+                path: "repos/\(owner)/\(repo)/pulls/\(pullNumber)/comments",
+                method: .post,
+                body: RequestBodyFactory.encodableBody(model: comment)
+            )
+        )
+        return try response
+            .requireSuccess()
+            .validate()
+            .decode(ReviewComment.self, using: jsonDecoder)
+            .diffComment
+    }
+
+    /// Creates the comments one by one and skips the ones GitHub rejects. Throws only when all are rejected.
+    private func createEach(
+        pullNumber: Int,
+        head: String,
+        requestBodies: [DiffCommentRequest]
+    ) async throws -> [DiffComment] {
+        var created: [DiffComment] = []
+        var firstError: (any Error)?
+        for requestBody in requestBodies {
+            do {
+                try await created.append(createComment(
+                    pullNumber: pullNumber,
+                    head: head,
+                    requestBody: requestBody
+                ))
+            } catch {
+                firstError = firstError ?? error
+            }
+        }
+        if created.isEmpty, let firstError {
+            throw firstError
+        }
+        return created
+    }
+
+    /// Follows the pages until one is shorter than the page size.
+    private func comments(path: String) async throws -> [DiffComment] {
+        var comments: [DiffComment] = []
+        var page = 1
+        while true {
+            let response = try await networkProvider.request(
+                baseURL: baseURL,
+                request: RequestFactory.create(
+                    path: path,
+                    method: .get,
+                    parameters: RequestParametersFactory.queryEncodableParameters(
+                        PageParameters(perPage: Self.pageSize, page: page)
+                    )
+                )
+            )
+            let reviewComments = try response
+                .requireSuccess()
+                .validate()
+                .decode([ReviewComment].self, using: jsonDecoder)
+            comments += reviewComments.map(\.diffComment)
+            guard reviewComments.count == Self.pageSize else { return comments }
+
+            page += 1
+        }
+    }
+
     private func headSHA(pullNumber: Int) async throws -> String {
         let response = try await networkProvider.request(
             baseURL: baseURL,
@@ -165,6 +243,43 @@ private struct PageParameters: Encodable, Sendable {
         case perPage = "per_page"
         case page
     }
+}
+
+extension Response {
+    /// The network layer does not turn an HTTP error status into an error.
+    fileprivate func requireSuccess() throws -> Self {
+        guard (200 ..< 300).contains(statusCode) else {
+            throw GitProviderNetworkError(
+                code: .undocumented,
+                message: "undocumented response: \(statusCode)"
+            )
+        }
+
+        return self
+    }
+}
+
+private struct ReviewRequest: Encodable, Sendable {
+    struct Comment: Encodable, Sendable {
+        let path: String
+        let line: Int
+        let side: String
+        let body: String
+    }
+
+    let commitID: String
+    let event: String
+    let comments: [Comment]
+
+    enum CodingKeys: String, CodingKey {
+        case commitID = "commit_id"
+        case event
+        case comments
+    }
+}
+
+private struct Review: Decodable, Sendable {
+    let id: Int
 }
 
 private struct ReviewCommentRequest: Encodable, Sendable {
