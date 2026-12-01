@@ -1,0 +1,16 @@
+[
+  {
+    "id": 21,
+    "body": "Unused variable",
+    "path": "Sources/A.swift",
+    "line": 3,
+    "original_line": 3
+  },
+  {
+    "id": 22,
+    "body": "Outdated",
+    "path": "Sources/B.swift",
+    "line": null,
+    "original_line": 5
+  }
+]

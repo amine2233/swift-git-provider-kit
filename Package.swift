@@ -135,7 +135,11 @@ let package = Package(
                 .copy("Resources/notes_merge_requests/notes_merge_requests_list.json"),
                 .copy("Resources/notes_merge_requests/notes_merge_requests_get.json"),
                 .copy("Resources/merge_requests/merge_requests_versions.json"),
-                .copy("Resources/merge_requests/merge_requests_version.json")
+                .copy("Resources/merge_requests/merge_requests_version.json"),
+                .copy("Resources/diff_comments/diff_comments_create.json"),
+                .copy("Resources/diff_comments/diff_comments_list_page1.json"),
+                .copy("Resources/diff_comments/diff_comments_list_page2.json"),
+                .copy("Resources/diff_comments/diff_comment_update.json")
             ]
         ),
         .target(
@@ -182,7 +186,12 @@ let package = Package(
                 .copy("Resources/notes/note_list.json"),
                 .copy("Resources/notes/note_get.json"),
                 .copy("Resources/notes/note_update.json"),
-                .copy("Resources/notes/note_remove.json")
+                .copy("Resources/notes/note_remove.json"),
+                .copy("Resources/diff_comments/pull_request.json"),
+                .copy("Resources/diff_comments/diff_comment_create.json"),
+                .copy("Resources/diff_comments/diff_comments_list.json"),
+                .copy("Resources/diff_comments/diff_comment_update.json"),
+                .copy("Resources/diff_comments/diff_comment_remove.json")
             ]
         )
     ]

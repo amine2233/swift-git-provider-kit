@@ -174,5 +174,64 @@
       "file": "release_get.json",
       "mime_type": "application/json"
     }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/pulls/13",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "pull_request.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/pulls/13/comments",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "diff_comment_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/pulls/13/comments",
+      "method": "GET",
+      "parameters": {
+        "per_page": "100",
+        "page": "1"
+      }
+    },
+    "response": {
+      "code": 200,
+      "file": "diff_comments_list.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/pulls/comments/21",
+      "method": "PATCH"
+    },
+    "response": {
+      "code": 200,
+      "file": "diff_comment_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://api.github.com/repos/amine2233/StateMachine/pulls/comments/21",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "diff_comment_remove.json",
+      "mime_type": "application/json"
+    }
   }
 ]

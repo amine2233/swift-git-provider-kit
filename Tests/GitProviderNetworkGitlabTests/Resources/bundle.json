@@ -416,5 +416,82 @@
       "file": "releases_link_create.json",
       "mime_type": "application/json"
     }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/2/versions",
+      "method": "GET"
+    },
+    "response": {
+      "code": 200,
+      "file": "merge_requests_versions.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/2/discussions",
+      "method": "POST"
+    },
+    "response": {
+      "code": 201,
+      "file": "diff_comments_create.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/2/discussions",
+      "method": "GET",
+      "parameters": {
+        "per_page": "100",
+        "page": "1"
+      }
+    },
+    "response": {
+      "code": 200,
+      "headers": {
+        "x-next-page": "2"
+      },
+      "file": "diff_comments_list_page1.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/2/discussions",
+      "method": "GET",
+      "parameters": {
+        "per_page": "100",
+        "page": "2"
+      }
+    },
+    "response": {
+      "code": 200,
+      "file": "diff_comments_list_page2.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/2/notes/11",
+      "method": "PUT"
+    },
+    "response": {
+      "code": 200,
+      "file": "diff_comment_update.json",
+      "mime_type": "application/json"
+    }
+  },
+  {
+    "request": {
+      "url": "://gitlab.com/api/v4/projects/1/merge_requests/2/notes/11",
+      "method": "DELETE"
+    },
+    "response": {
+      "code": 200,
+      "file": "notes_merge_requests_remove.json",
+      "mime_type": "application/json"
+    }
   }
 ]
