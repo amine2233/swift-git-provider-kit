@@ -13,7 +13,11 @@
   {
     "request": {
       "url": "://api.github.com/repos/amine2233/StateMachine/issues/13/comments",
-      "method": "GET"
+      "method": "GET",
+      "parameters": {
+        "per_page": "100",
+        "page": "1"
+      }
     },
     "response": {
       "code": 200,

@@ -29,6 +29,8 @@ extension NotesMergeRequestRepositoryFactory {
 }
 
 struct NotesMergeRequestRepositoryDefault: NotesMergeRequestRepository {
+    private static let pageSize = 100
+
     private let baseURL: String
     private let networkProvider: any NetworkProvider
     private let jsonDecoder: JSONDecoder
@@ -107,24 +109,47 @@ struct NotesMergeRequestRepositoryDefault: NotesMergeRequestRepository {
             .validate()
     }
 
+    /// Returns every note: the pages are followed until `x-next-page` is empty.
     func list(
         mergeRequestIID: Int,
         queryParameters: QueryParametersNotesMergeRequest?
     ) async throws -> GitProviderModel.Pagination<GitProviderModel.MergeRequestNote> {
-        let response = try await networkProvider.request(
-            baseURL: baseURL,
-            request: RequestFactory.create(
-                path: "projects/:id/merge_requests/:merge_request_iid/notes"
-                    .replacingOccurrences(of: ":id", with: "\(projectID)")
-                    .replacingOccurrences(of: ":merge_request_iid", with: "\(mergeRequestIID)"),
-                method: .get,
-                parameters: queryParameters.map { RequestParametersFactory.queryEncodableParameters($0) }
+        var notes: [MergeRequestNote] = []
+        var page: Int? = 1
+        while let current = page {
+            let response = try await networkProvider.request(
+                baseURL: baseURL,
+                request: RequestFactory.create(
+                    path: "projects/:id/merge_requests/:merge_request_iid/notes"
+                        .replacingOccurrences(of: ":id", with: "\(projectID)")
+                        .replacingOccurrences(of: ":merge_request_iid", with: "\(mergeRequestIID)"),
+                    method: .get,
+                    parameters: RequestParametersFactory.queryEncodableParameters(
+                        NotesPageParameters(
+                            orderBy: queryParameters?.orderBy,
+                            sort: queryParameters?.sort,
+                            perPage: Self.pageSize,
+                            page: current
+                        )
+                    )
+                )
             )
+            let result = try response
+                .validateToken(using: jsonDecoder)
+                .validate()
+                .pagination([MergeRequestNote].self, using: jsonDecoder)
+            notes += result.data
+            page = result.xNextPage
+        }
+        return Pagination(
+            data: notes,
+            xTotal: notes.count,
+            xTotalPages: 1,
+            xPrevPage: nil,
+            xPerPage: notes.count,
+            xPage: 1,
+            xNextPage: nil
         )
-        return try response
-            .validateToken(using: jsonDecoder)
-            .validate()
-            .pagination([MergeRequestNote].self, using: jsonDecoder)
     }
 
     func get(
@@ -145,5 +170,19 @@ struct NotesMergeRequestRepositoryDefault: NotesMergeRequestRepository {
             .validateToken(using: jsonDecoder)
             .validate()
             .decode(MergeRequestNote.self, using: jsonDecoder)
+    }
+}
+
+private struct NotesPageParameters: Encodable, Sendable {
+    let orderBy: String?
+    let sort: String?
+    let perPage: Int
+    let page: Int
+
+    enum CodingKeys: String, CodingKey {
+        case orderBy = "order_by"
+        case sort
+        case perPage = "per_page"
+        case page
     }
 }

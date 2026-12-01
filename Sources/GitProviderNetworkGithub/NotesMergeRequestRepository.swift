@@ -39,6 +39,8 @@ extension NotesMergeRequestRepositoryFactory {
 /// On GitHub, `owner`/`repo` are bound at the factory, so `forProjectWithID` is ignored;
 /// `mergeRequestIID` is the pull request (issue) number and `objectID` is the comment id.
 private struct NotesMergeRequestRepositoryGithub: NotesMergeRequestRepository {
+    private static let pageSize = 100
+
     private let owner: String
     private let repo: String
     private let client: Client
@@ -143,29 +145,53 @@ private struct NotesMergeRequestRepositoryGithub: NotesMergeRequestRepository {
         }
     }
 
+    /// Returns every comment: GitHub pages them, 30 per page by default.
+    ///
+    /// The issue comments endpoint cannot sort, so the comments are sorted here by creation date:
+    /// oldest first, newest first when `sort` is `desc`. `orderBy` is ignored.
     func list(
         mergeRequestIID: Int,
         queryParameters: QueryParametersNotesMergeRequest?
     ) async throws -> Pagination<MergeRequestNote> {
-        // ponytail: GitHub list ignores sort/order; map to since/direction/paging when a caller needs it.
+        var comments: [Components.Schemas.IssueComment] = []
+        var page = 1
+        while true {
+            let pageComments = try await listPage(issueNumber: mergeRequestIID, page: page)
+            comments += pageComments
+            guard pageComments.count == Self.pageSize else { break }
+
+            page += 1
+        }
+
+        let newestFirst = queryParameters?.sort == "desc"
+        let sorted = comments.sorted { lhs, rhs in
+            guard lhs.createdAt != rhs.createdAt
+            else { return newestFirst ? lhs.id > rhs.id : lhs.id < rhs.id }
+
+            return newestFirst ? lhs.createdAt > rhs.createdAt : lhs.createdAt < rhs.createdAt
+        }
+        return Pagination(
+            data: sorted.map(\.toMergeRequestNote),
+            xTotal: sorted.count,
+            xTotalPages: 1,
+            xPrevPage: nil,
+            xPerPage: sorted.count,
+            xPage: 1,
+            xNextPage: nil
+        )
+    }
+
+    private func listPage(issueNumber: Int, page: Int) async throws -> [Components.Schemas.IssueComment] {
         let response = try await client.issuesListComments(
             Operations.IssuesListComments.Input(
-                path: .init(owner: owner, repo: repo, issueNumber: mergeRequestIID)
+                path: .init(owner: owner, repo: repo, issueNumber: issueNumber),
+                query: .init(perPage: Self.pageSize, page: page)
             )
         )
 
         switch response {
         case let .ok(result):
-            let json = try result.body.json
-            return Pagination(
-                data: json.map(\.toMergeRequestNote),
-                xTotal: json.count,
-                xTotalPages: 1,
-                xPrevPage: nil,
-                xPerPage: nil,
-                xPage: 1,
-                xNextPage: nil
-            )
+            return try result.body.json
         case .notFound:
             throw GitProviderNetworkError(code: .notFound, message: "Not found")
         case .gone:
