@@ -1,0 +1,22 @@
+{
+  "id": "d1",
+  "individual_note": false,
+  "notes": [
+    {
+      "id": 11,
+      "type": "DiffNote",
+      "body": "Unused variable",
+      "system": false,
+      "position": {
+        "base_sha": "aaa",
+        "start_sha": "bbb",
+        "head_sha": "ccc",
+        "old_path": "Sources/A.swift",
+        "new_path": "Sources/A.swift",
+        "position_type": "text",
+        "old_line": null,
+        "new_line": 3
+      }
+    }
+  ]
+}
