@@ -1,3 +1,12 @@
+# [1.1.0](https://github.com/amine2233/swift-git-provider-kit/compare/1.0.2...1.1.0) (2026-12-01)
+
+
+## Features
+
+
+* add comments on the lines of a merge request diff (#7) ([8d344a0](https://github.com/amine2233/swift-git-provider-kit/commit/8d344a08d9e12ec99d5962c396f669173861f653))
+
+
 # [1.0.2](https://github.com/amine2233/swift-git-provider-kit/compare/1.0.1...1.0.2) (2026-11-28)
 
 

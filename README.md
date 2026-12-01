@@ -16,7 +16,7 @@ A Swift package that talks to the GitLab (API v4) and GitHub APIs through one se
 dependencies: [
     .package(
         url: "https://github.com/amine2233/swift-git-provider-kit.git",
-        from: "1.0.2"
+        from: "1.1.0"
     )
 ],
 targets: [
