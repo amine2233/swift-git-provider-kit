@@ -47,93 +47,68 @@ private struct LabelsRepositoryDefault: LabelsRepository {
         self.jsonDecoder = jsonDecoder
     }
 
+    private var api: GitlabAPI {
+        GitlabAPI(baseURL: baseURL, jsonDecoder: jsonDecoder, networkProvider: networkProvider)
+    }
+
+    private var path: String {
+        "projects/\(projectID)/labels"
+    }
+
+    private func path(labelId: String) -> String {
+        "\(path)/\(GitlabAPI.escape(labelId))"
+    }
+
     func create(
         requestBody: LabelRequest?
     ) async throws -> Label {
-        let response = try await networkProvider.request(
-            baseURL: baseURL,
-            request: RequestFactory.create(
-                path: "projects/:id/labels".replacingOccurrences(of: ":id", with: "\(projectID)"),
-                method: .post,
-                body: RequestBodyFactory.encodableBody(model: requestBody)
-            )
+        try await api.decode(
+            Label.self,
+            .post,
+            path,
+            body: RequestBodyFactory.encodableBody(model: requestBody)
         )
-        return try response
-            .validateToken(using: jsonDecoder)
-            .validate()
-            .decode(Label.self, using: jsonDecoder)
     }
 
     func update(
         labelId: String,
         requestBody: UpdateLabelRequest?
     ) async throws -> Label {
-        let response = try await networkProvider.request(
-            baseURL: baseURL,
-            request: RequestFactory.create(
-                path: "projects/:id/labels/:label_id"
-                    .replacingOccurrences(of: ":id", with: "\(projectID)")
-                    .replacingOccurrences(of: ":label_id", with: labelId),
-                method: .put,
-                body: RequestBodyFactory.encodableBody(model: requestBody)
-            )
+        try await api.decode(
+            Label.self,
+            .put,
+            path(labelId: labelId),
+            body: RequestBodyFactory.encodableBody(model: requestBody)
         )
-        return try response
-            .validateToken(using: jsonDecoder)
-            .validate()
-            .decode(Label.self, using: jsonDecoder)
     }
 
     func delete(
         labelId: String
     ) async throws {
-        let response = try await networkProvider.request(
-            baseURL: baseURL,
-            request: RequestFactory.create(
-                path: "projects/:id/labels/:label_id"
-                    .replacingOccurrences(of: ":id", with: "\(projectID)")
-                    .replacingOccurrences(of: ":label_id", with: labelId),
-                method: .delete
-            )
-        )
-        try response
-            .validateToken(using: jsonDecoder)
-            .validate()
+        try await api.send(.delete, path(labelId: labelId))
     }
 
     func labels(
         queryParameters: QueryParametersLabel?
     ) async throws -> Pagination<Label> {
-        let response = try await networkProvider.request(
-            baseURL: baseURL,
-            request: RequestFactory.create(
-                path: "projects/:id/labels".replacingOccurrences(of: ":id", with: "\(projectID)"),
-                method: .get,
-                parameters: queryParameters.map { RequestParametersFactory.queryEncodableParameters($0) }
-            )
-        )
-        return try response
-            .validateToken(using: jsonDecoder)
-            .validate()
-            .pagination([Label].self, using: jsonDecoder)
+        try await api.page(Label.self, path, query: query(queryParameters))
     }
 
     func label(
         labelId: String,
         queryParameters: QueryParametersLabel?
     ) async throws -> Label {
-        let response = try await networkProvider.request(
-            baseURL: baseURL,
-            request: RequestFactory.create(
-                path: "projects/:id/labels/:label_id".replacingOccurrences(of: ":id", with: "\(projectID)")
-                    .replacingOccurrences(of: ":label_id", with: labelId),
-                method: .get,
-                parameters: queryParameters.map { RequestParametersFactory.queryEncodableParameters($0) }
-            )
-        )
-        return try response
-            .validateToken(using: jsonDecoder)
-            .validate()
+        try await api.send(.get, path(labelId: labelId), query: query(queryParameters))
             .decode(Label.self, using: jsonDecoder)
+    }
+
+    private func query(_ queryParameters: QueryParametersLabel?) -> [(String, String?)] {
+        [
+            ("with_counts", queryParameters?.withCounts.map { "\($0)" }),
+            ("include_ancestor_groups", queryParameters?.includeAncestorGroups.map { "\($0)" }),
+            ("search", queryParameters?.search),
+            ("page", queryParameters?.page.map(String.init)),
+            ("per_page", queryParameters?.perPage.map(String.init))
+        ]
     }
 }

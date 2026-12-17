@@ -1,0 +1,24 @@
+[
+  {
+    "id": 101,
+    "username": "alice",
+    "name": "Alice Martin",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/101/avatar.png",
+    "web_url": "https://gitlab.com/alice",
+    "access_level": 50,
+    "expires_at": null
+  },
+  {
+    "id": 102,
+    "username": "bob",
+    "name": "Bob Durand",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/102/avatar.png",
+    "web_url": "https://gitlab.com/bob",
+    "access_level": 30,
+    "expires_at": null
+  }
+]
