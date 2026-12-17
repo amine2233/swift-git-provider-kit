@@ -13,12 +13,18 @@ extension Response {
 
         return Pagination<T>(
             data: data,
-            xTotal: headers["x-total"].map { $0.value as? String }.map { Int($0) },
-            xTotalPages: headers["x-total-pages"].map { $0.value as? String }.map { Int($0) },
-            xPrevPage: headers["x-prev-page"].map { $0.value as? String }.map { Int($0) },
-            xPerPage: headers["x-per-page"].map { $0.value as? String }.map { Int($0) },
-            xPage: headers["x-page"].map { $0.value as? String }.map { Int($0) },
-            xNextPage: headers["x-next-page"].map { $0.value as? String }.map { Int($0) }
+            xTotal: integerHeader("x-total"),
+            xTotalPages: integerHeader("x-total-pages"),
+            xPrevPage: integerHeader("x-prev-page"),
+            xPerPage: integerHeader("x-per-page"),
+            xPage: integerHeader("x-page"),
+            xNextPage: integerHeader("x-next-page")
         )
+    }
+
+    /// Header names are case insensitive and their casing depends on the platform and the HTTP version.
+    private func integerHeader(_ name: String) -> Int? {
+        let header = headers.first { ($0.key.base as? String)?.lowercased() == name }
+        return (header?.value.value as? String).flatMap { Int($0) }
     }
 }
