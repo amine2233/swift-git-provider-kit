@@ -365,7 +365,11 @@
   {
     "request": {
       "url": "://gitlab.com/api/v4/projects/1/merge_requests/1/notes",
-      "method": "GET"
+      "method": "GET",
+      "parameters": {
+        "per_page": "100",
+        "page": "1"
+      }
     },
     "response": {
       "code": 200,

@@ -108,4 +108,80 @@ final class NotesMergeRequestRepositoryTests: XCTestCase {
             objectID: commentID
         )
     }
+
+    // MARK: - Paging and sorting
+
+    private func sut(networkService: NetworkServiceMock) -> NotesMergeRequestRepository {
+        NotesMergeRequestRepositoryFactory.makeGithub(
+            baseURL: "https://api.github.com",
+            owner: "amine2233",
+            repo: "StateMachine",
+            networkProvider: NetworkProviderFactory.create(networkService: networkService)
+        )
+    }
+
+    private static func issueComment(id: Int, createdAt: String = "2026-03-27T21:19:35Z") -> [String: Any] {
+        [
+            "url": "https://api.github.com/repos/amine2233/StateMachine/issues/comments/\(id)",
+            "html_url": "https://github.com/amine2233/StateMachine/pull/13#issuecomment-\(id)",
+            "issue_url": "https://api.github.com/repos/amine2233/StateMachine/issues/13",
+            "id": id,
+            "node_id": "IC_\(id)",
+            "user": NSNull(),
+            "created_at": createdAt,
+            "updated_at": createdAt,
+            "body": "comment \(id)",
+            "author_association": "OWNER"
+        ]
+    }
+
+    func test_request_note_list_follows_every_page() async throws {
+        // given
+        let networkService = NetworkServiceMock()
+        for (page, count) in [(1, 100), (2, 100), (3, 5)] {
+            networkService.on("GET", "/issues/13/comments", query: [
+                "page": "\(page)",
+                "per_page": "100"
+            ]) { _ in
+                .init(json: (0 ..< count).map { Self.issueComment(id: page * 1_000 + $0) })
+            }
+        }
+
+        // when
+        let result = try await sut(networkService: networkService).list(
+            mergeRequestIID: pullNumber,
+            queryParameters: nil
+        )
+
+        // then
+        XCTAssertEqual(result.data.count, 205)
+        XCTAssertEqual(result.xTotal, 205)
+        XCTAssertEqual(result.xTotalPages, 1)
+        XCTAssertNil(result.xNextPage)
+        XCTAssertEqual(networkService.requests.count, 3)
+    }
+
+    func test_request_note_list_sorts_by_creation_date() async throws {
+        // given
+        let networkService = NetworkServiceMock()
+        networkService.on("GET", "/issues/13/comments") { _ in
+            .init(json: [
+                Self.issueComment(id: 2, createdAt: "2026-03-02T10:00:00Z"),
+                Self.issueComment(id: 3, createdAt: "2026-03-03T10:00:00Z"),
+                Self.issueComment(id: 1, createdAt: "2026-03-01T10:00:00Z")
+            ])
+        }
+        let repository = sut(networkService: networkService)
+
+        // when
+        let oldestFirst = try await repository.list(mergeRequestIID: pullNumber, queryParameters: nil)
+        let newestFirst = try await repository.list(
+            mergeRequestIID: pullNumber,
+            queryParameters: QueryParametersNotesMergeRequest(orderBy: "created_at", sort: "desc")
+        )
+
+        // then
+        XCTAssertEqual(oldestFirst.data.map(\.id), [1, 2, 3])
+        XCTAssertEqual(newestFirst.data.map(\.id), [3, 2, 1])
+    }
 }

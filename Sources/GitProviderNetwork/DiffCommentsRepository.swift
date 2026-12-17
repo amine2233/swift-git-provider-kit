@@ -16,6 +16,20 @@ public protocol DiffCommentsRepository: Sendable {
         requestBody: DiffCommentRequest
     ) async throws -> DiffComment
 
+    /// Adds several comments on lines of the diff at once.
+    ///
+    /// GitHub posts them as one review and GitLab publishes them as one batch of draft notes, so the
+    /// merge request gets one notification instead of one per comment. An empty list makes no request.
+    ///
+    /// - Parameters:
+    ///   - mergeRequestIID: The merge request IID (GitLab) or the pull request number (GitHub).
+    ///   - requestBodies: The comments to add.
+    /// - Returns: The created comments. A comment on a line outside the diff may be missing from it.
+    func createBatch(
+        mergeRequestIID: Int,
+        requestBodies: [DiffCommentRequest]
+    ) async throws -> [DiffComment]
+
     /// Lists every comment on the lines of the diff, whoever wrote them.
     ///
     /// - Parameter mergeRequestIID: The merge request IID (GitLab) or the pull request number (GitHub).
@@ -46,6 +60,20 @@ public protocol DiffCommentsRepository: Sendable {
         mergeRequestIID: Int,
         objectID: Int
     ) async throws
+}
+
+extension DiffCommentsRepository {
+    /// Adds the comments one by one with ``create(mergeRequestIID:requestBody:)``.
+    public func createBatch(
+        mergeRequestIID: Int,
+        requestBodies: [DiffCommentRequest]
+    ) async throws -> [DiffComment] {
+        var comments: [DiffComment] = []
+        for requestBody in requestBodies {
+            try await comments.append(create(mergeRequestIID: mergeRequestIID, requestBody: requestBody))
+        }
+        return comments
+    }
 }
 
 /// A factory that creates instances of `DiffCommentsRepository`.
