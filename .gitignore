@@ -19,3 +19,14 @@ Example/Derived/
 /public
 *.doccarchive
 app*.log
+
+# Local / generated artifacts
+/.swiftpm
+junit.xml
+*.log
+
+# AI agent tooling
+/.agent-os
+/agent-os
+/.claude
+CLAUDE.md
