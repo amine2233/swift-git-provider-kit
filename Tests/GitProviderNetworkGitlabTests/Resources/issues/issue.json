@@ -1,0 +1,79 @@
+{
+  "id": 5012,
+  "iid": 12,
+  "project_id": 42,
+  "title": "Crash on launch",
+  "description": "Steps to reproduce",
+  "state": "opened",
+  "created_at": "2026-11-01T10:00:00.000Z",
+  "updated_at": "2026-11-02T11:00:00.000Z",
+  "closed_at": null,
+  "closed_by": null,
+  "labels": [
+    "bug",
+    "ui"
+  ],
+  "milestone": {
+    "id": 9001,
+    "iid": 1,
+    "project_id": 42,
+    "title": "v1.0",
+    "description": "First release",
+    "state": "active",
+    "created_at": "2026-10-01T09:00:00.000Z",
+    "updated_at": "2026-10-02T09:00:00.000Z",
+    "due_date": "2026-12-31",
+    "start_date": null,
+    "expired": false,
+    "web_url": "https://gitlab.com/acme/rocket/-/milestones/1"
+  },
+  "assignees": [
+    {
+      "id": 102,
+      "username": "bob",
+      "name": "Bob Durand",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/102/avatar.png",
+      "web_url": "https://gitlab.com/bob"
+    }
+  ],
+  "author": {
+    "id": 101,
+    "username": "alice",
+    "name": "Alice Martin",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/101/avatar.png",
+    "web_url": "https://gitlab.com/alice"
+  },
+  "type": "ISSUE",
+  "assignee": {
+    "id": 102,
+    "username": "bob",
+    "name": "Bob Durand",
+    "state": "active",
+    "locked": false,
+    "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/102/avatar.png",
+    "web_url": "https://gitlab.com/bob"
+  },
+  "user_notes_count": 2,
+  "merge_requests_count": 0,
+  "upvotes": 0,
+  "downvotes": 0,
+  "due_date": null,
+  "confidential": false,
+  "discussion_locked": null,
+  "issue_type": "issue",
+  "web_url": "https://gitlab.com/acme/rocket/-/issues/12",
+  "time_stats": {
+    "time_estimate": 0,
+    "total_time_spent": 0
+  },
+  "task_completion_status": {
+    "count": 0,
+    "completed_count": 0
+  },
+  "has_tasks": false,
+  "severity": "UNKNOWN"
+}

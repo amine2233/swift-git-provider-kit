@@ -143,7 +143,22 @@ let package = Package(
                 .copy("Resources/diff_comments/diff_comments_create.json"),
                 .copy("Resources/diff_comments/diff_comments_list_page1.json"),
                 .copy("Resources/diff_comments/diff_comments_list_page2.json"),
-                .copy("Resources/diff_comments/diff_comment_update.json")
+                .copy("Resources/diff_comments/diff_comment_update.json"),
+                .copy("Resources/issues/issue.json"),
+                .copy("Resources/issues/issue_closed.json"),
+                .copy("Resources/issues/issue_list.json"),
+                .copy("Resources/comments/issue_comment.json"),
+                .copy("Resources/comments/issue_comment_list.json"),
+                .copy("Resources/milestones/milestone.json"),
+                .copy("Resources/milestones/milestone_closed.json"),
+                .copy("Resources/milestones/milestone_list.json"),
+                .copy("Resources/members/member_list.json"),
+                .copy("Resources/users/current_user.json"),
+                .copy("Resources/git_projects/git_project.json"),
+                .copy("Resources/git_projects/git_project_list.json"),
+                .copy("Resources/errors/error_forbidden.json"),
+                .copy("Resources/errors/error_not_found.json"),
+                .copy("Resources/errors/error_validation.json")
             ]
         ),
         .target(
@@ -204,7 +219,23 @@ let package = Package(
                 .copy("Resources/diff_comments/diff_comment_create.json"),
                 .copy("Resources/diff_comments/diff_comments_list.json"),
                 .copy("Resources/diff_comments/diff_comment_update.json"),
-                .copy("Resources/diff_comments/diff_comment_remove.json")
+                .copy("Resources/diff_comments/diff_comment_remove.json"),
+                .copy("Resources/issues/issue.json"),
+                .copy("Resources/issues/issue_closed.json"),
+                .copy("Resources/issues/issue_list.json"),
+                .copy("Resources/issues/issue_pull_request.json"),
+                .copy("Resources/issues/issue_search.json"),
+                .copy("Resources/comments/issue_comment.json"),
+                .copy("Resources/comments/issue_comment_list.json"),
+                .copy("Resources/milestones/milestone.json"),
+                .copy("Resources/milestones/milestone_list.json"),
+                .copy("Resources/members/member_list.json"),
+                .copy("Resources/users/current_user.json"),
+                .copy("Resources/repositories/repository.json"),
+                .copy("Resources/repositories/repository_list.json"),
+                .copy("Resources/repositories/repository_list_for_user.json"),
+                .copy("Resources/errors/error_not_found.json"),
+                .copy("Resources/errors/error_validation.json")
             ]
         )
     ]
