@@ -1,3 +1,12 @@
+# [1.2.0](https://github.com/amine2233/swift-git-provider-kit/compare/1.1.0...1.2.0) (2026-12-17)
+
+
+## Features
+
+
+* list every note and post diff comments as one batch (#8) ([679a7e2](https://github.com/amine2233/swift-git-provider-kit/commit/679a7e27c1236714a5d3daacff7238452fb62314))
+
+
 # [1.1.0](https://github.com/amine2233/swift-git-provider-kit/compare/1.0.2...1.1.0) (2026-12-01)
 
 
