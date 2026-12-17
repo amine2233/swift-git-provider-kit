@@ -3,7 +3,6 @@ import GitHubRestAPIIssues
 import GitProviderModel
 import GitProviderNetwork
 import NetworkingMiddle
-import NetworkingMiddleOpenApiRuntime
 
 /// A factory that creates instances of `LabelsRepository`.
 extension LabelsRepositoryFactory {
@@ -22,39 +21,18 @@ extension LabelsRepositoryFactory {
         repo: String,
         networkProvider: any NetworkProvider
     ) -> LabelsRepository {
-        let client = Client(
-            serverURL: URL(string: baseURL)!,
-            transport: NetworkProviderFactory.clientTransport(networkProvider: networkProvider)
-        )
-        return LabelsRepositoryGithub(
+        LabelsRepositoryGithub(
             owner: owner,
             repo: repo,
-            client: client
+            api: GithubAPI(baseURL: baseURL, networkProvider: networkProvider)
         )
     }
 }
 
 private struct LabelsRepositoryGithub: LabelsRepository {
-    private let owner: String
-    private let repo: String
-    private let client: Client
-
-    private var path: Operations.IssuesCreateLabel.Input.Path {
-        Operations.IssuesCreateLabel.Input.Path(
-            owner: owner,
-            repo: repo
-        )
-    }
-
-    init(
-        owner: String,
-        repo: String,
-        client: Client
-    ) {
-        self.owner = owner
-        self.repo = repo
-        self.client = client
-    }
+    let owner: String
+    let repo: String
+    let api: GithubAPI
 
     func create(
         requestBody: LabelRequest?
@@ -66,51 +44,18 @@ private struct LabelsRepositoryGithub: LabelsRepository {
             )
         }
 
-        let response = try await client.issuesCreateLabel(
-            Operations.IssuesCreateLabel.Input(
-                path: path,
-                body: Operations.IssuesCreateLabel.Input.Body.json(
-                    .init(
+        return try await api.call { url, transport in
+            try await Client(serverURL: url, transport: transport)
+                .issuesCreateLabel(
+                    path: .init(owner: owner, repo: repo),
+                    body: .json(.init(
                         name: requestBody.name,
                         color: requestBody.color,
                         description: requestBody.description
-                    )
+                    ))
                 )
-            )
-        )
-
-        switch response {
-        case let .created(result):
-            return try Label(
-                id: Int(result.body.json.id),
-                name: result.body.json.name,
-                color: result.body.json.color,
-                textColor: result.body.json.color,
-                description: result.body.json.description,
-                descriptionHTML: nil,
-                openIssuesCount: nil,
-                closedIssuesCount: nil,
-                openMergeRequestsCount: nil,
-                subscribed: false,
-                priority: nil,
-                isProjectLabel: false
-            )
-        case .notFound:
-            throw GitProviderNetworkError(
-                code: .notFound,
-                message: "Not found"
-            )
-        case let .undocumented(statusCode: statusCode, _):
-            throw GitProviderNetworkError(
-                code: .undocumented,
-                message: "undocumented response: \(statusCode)"
-            )
-        case let .unprocessableContent(failed):
-            throw try GitProviderNetworkError(
-                code: .validationError,
-                message: failed.body.json.message
-            )
-        }
+                .created.body.json
+        }.output.model
     }
 
     func update(
@@ -124,155 +69,77 @@ private struct LabelsRepositoryGithub: LabelsRepository {
             )
         }
 
-        let response = try await client.issuesUpdateLabel(
-            path: Operations.IssuesUpdateLabel.Input.Path(
-                owner: owner,
-                repo: repo,
-                name: labelId
-            ),
-            body: Operations.IssuesUpdateLabel.Input.Body.json(
-                .init(
-                    newName: requestBody.name,
-                    color: requestBody.color,
-                    description: requestBody.description
+        return try await api.call { url, transport in
+            try await Client(serverURL: url, transport: transport)
+                .issuesUpdateLabel(
+                    path: .init(owner: owner, repo: repo, name: labelId),
+                    body: .json(.init(
+                        newName: requestBody.name,
+                        color: requestBody.color,
+                        description: requestBody.description
+                    ))
                 )
-            )
-        )
-
-        switch response {
-        case let .ok(result):
-            return try Label(
-                id: Int(result.body.json.id),
-                name: result.body.json.name,
-                color: result.body.json.color,
-                textColor: result.body.json.color,
-                description: result.body.json.description,
-                descriptionHTML: nil,
-                openIssuesCount: nil,
-                closedIssuesCount: nil,
-                openMergeRequestsCount: nil,
-                subscribed: false,
-                priority: nil,
-                isProjectLabel: false
-            )
-        case let .undocumented(statusCode: statusCode, _):
-            throw GitProviderNetworkError(
-                code: .undocumented,
-                message: "undocumented response: \(statusCode)"
-            )
-        }
+                .ok.body.json
+        }.output.model
     }
 
     func delete(
         labelId: String
     ) async throws {
-        let response = try await client.issuesDeleteLabel(
-            path: Operations.IssuesDeleteLabel.Input.Path(
-                owner: owner,
-                repo: repo,
-                name: labelId
-            )
-        )
-
-        switch response {
-        case .noContent:
-            return
-        case let .undocumented(statusCode: statusCode, _):
-            throw GitProviderNetworkError(
-                code: .undocumented,
-                message: "undocumented response: \(statusCode)"
-            )
+        _ = try await api.call { url, transport in
+            try await Client(serverURL: url, transport: transport)
+                .issuesDeleteLabel(path: .init(owner: owner, repo: repo, name: labelId))
+                .noContent
         }
     }
 
+    /// Only `page` and `perPage` apply: GitHub cannot search the labels of a repository.
     func labels(
         queryParameters: QueryParametersLabel?
     ) async throws -> Pagination<Label> {
-        let response = try await client.issuesListLabelsForRepo(
-            path: Operations.IssuesListLabelsForRepo.Input.Path(
-                owner: owner,
-                repo: repo
-            )
-        )
-
-        switch response {
-        case let .ok(result):
-            let json = try result.body.json
-            return Pagination(
-                data: json.map {
-                    Label(
-                        id: Int($0.id),
-                        name: $0.name,
-                        color: $0.color,
-                        textColor: $0.color,
-                        description: $0.description,
-                        descriptionHTML: nil,
-                        openIssuesCount: nil,
-                        closedIssuesCount: nil,
-                        openMergeRequestsCount: nil,
-                        subscribed: false,
-                        priority: nil,
-                        isProjectLabel: false
-                    )
-                },
-                xTotal: json.count,
-                xTotalPages: 1,
-                xPrevPage: nil,
-                xPerPage: nil,
-                xPage: 1,
-                xNextPage: nil
-            )
-        case let .undocumented(statusCode: statusCode, _):
-            throw GitProviderNetworkError(
-                code: .undocumented,
-                message: "undocumented response: \(statusCode)"
-            )
-        case .notFound:
-            throw GitProviderNetworkError(
-                code: .notFound,
-                message: "Not found"
-            )
+        let (labels, link) = try await api.call { url, transport in
+            try await Client(serverURL: url, transport: transport)
+                .issuesListLabelsForRepo(
+                    path: .init(owner: owner, repo: repo),
+                    query: .init(perPage: queryParameters?.perPage, page: queryParameters?.page)
+                )
+                .ok.body.json
         }
+
+        return link.pagination(
+            labels.map(\.model),
+            page: queryParameters?.page,
+            perPage: queryParameters?.perPage
+        )
     }
 
     func label(
         labelId: String,
         queryParameters: QueryParametersLabel?
     ) async throws -> Label {
-        let response = try await client.issuesGetLabel(
-            path: Operations.IssuesGetLabel.Input.Path(
-                owner: owner,
-                repo: repo,
-                name: labelId
-            )
-        )
+        try await api.call { url, transport in
+            try await Client(serverURL: url, transport: transport)
+                .issuesGetLabel(path: .init(owner: owner, repo: repo, name: labelId))
+                .ok.body.json
+        }.output.model
+    }
+}
 
-        switch response {
-        case let .ok(result):
-            return try Label(
-                id: Int(result.body.json.id),
-                name: result.body.json.name,
-                color: result.body.json.color,
-                textColor: result.body.json.color,
-                description: result.body.json.description,
-                descriptionHTML: nil,
-                openIssuesCount: nil,
-                closedIssuesCount: nil,
-                openMergeRequestsCount: nil,
-                subscribed: false,
-                priority: nil,
-                isProjectLabel: false
-            )
-        case .notFound:
-            throw GitProviderNetworkError(
-                code: .notFound,
-                message: "Not found"
-            )
-        case let .undocumented(statusCode: statusCode, _):
-            throw GitProviderNetworkError(
-                code: .undocumented,
-                message: "undocumented response: \(statusCode)"
-            )
-        }
+extension Components.Schemas.Label {
+    fileprivate var model: Label {
+        Label(
+            id: Int(id),
+            name: name,
+            color: color,
+            textColor: color,
+            description: description,
+            descriptionHTML: nil,
+            openIssuesCount: nil,
+            closedIssuesCount: nil,
+            openMergeRequestsCount: nil,
+            subscribed: false,
+            priority: nil,
+            isProjectLabel: false
+        )
     }
 }

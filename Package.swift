@@ -42,6 +42,10 @@ let package = Package(
         .package(
             url: "https://github.com/wei18/github-rest-api-swift-openapi.git",
             from: "3.0.12"
+        ),
+        .package(
+            url: "https://github.com/apple/swift-openapi-runtime",
+            from: "1.0.0"
         )
     ],
     targets: [
@@ -159,7 +163,16 @@ let package = Package(
                 .product(
                     name: "GitHubRestAPIRepos",
                     package: "github-rest-api-swift-openapi"
-                )
+                ),
+                .product(
+                    name: "GitHubRestAPISearch",
+                    package: "github-rest-api-swift-openapi"
+                ),
+                .product(
+                    name: "GitHubRestAPIUsers",
+                    package: "github-rest-api-swift-openapi"
+                ),
+                .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime")
             ]
         ),
         .testTarget(
